@@ -31,12 +31,17 @@ the two `POST` requests.
 | List games | `GET /games` | None | 200, a list of games |
 | Open a game | `GET /games/{id}` | None | 200, a game |
 | Submit a guess | `POST /games/{id}/guesses` | `{"word": "slate"}` | 200, the updated game |
+| Delete a game | `DELETE /games/{id}` | None | 204, no body |
 
 `word_length` must be a number, not text: `"5"` is rejected.
 
+Deleting works on open and completed games, removes the guesses too, and cannot be undone. The
+204 response has no body, so do not parse it as JSON. A deleted game's answer can come up again
+in a new game.
+
 ## The game object
 
-Every endpoint returns games in this shape:
+Every endpoint except delete returns games in this shape:
 
 ```json
 {
@@ -86,13 +91,15 @@ player as it is.
 - An in-progress tile shows the word length and guesses used. Clicking it resumes the game.
 - A completed tile says "Completed", not won or lost, and shows the answer. Clicking it opens
   the finished game, view only.
+- Hovering over a tile shows a delete button in its corner.
 - Any number of games can be open at once, including several of the same length.
 
 **Playing**
 
 - The player can leave a game at any time and come back to it.
 - Refreshing the page during a game reopens the same game.
-- There is no give up, reveal answer or delete option.
+- There is no give up or reveal answer option. Games are deleted from the home screen, not while
+  playing.
 - Keyboard colors are worked out in the frontend from `guesses`. The API does not send them.
 - Block a second submit while the first is still being sent.
 

@@ -70,6 +70,12 @@ def get_game(game_id: str, session: SessionDep) -> GameResponse:
     return to_response(find_game(game_id, session))
 
 
+@app.delete("/games/{game_id}", status_code=204)
+def delete_game(game_id: str, session: SessionDep) -> None:
+    game = find_game(game_id, session)
+    database.delete_game(session, game.id)
+
+
 @app.post("/games/{game_id}/guesses")
 def submit_guess(game_id: str, request: GuessRequest, session: SessionDep) -> GameResponse:
     game = find_game(game_id, session)

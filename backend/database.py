@@ -7,7 +7,7 @@ from pathlib import Path
 
 from sqlalchemy import Engine
 from sqlalchemy.exc import IntegrityError
-from sqlmodel import Field, Relationship, Session, SQLModel, create_engine
+from sqlmodel import Field, Relationship, Session, SQLModel, col, create_engine, delete
 
 DATABASE_PATH = Path(__file__).parent / "wordle.db"
 
@@ -75,3 +75,10 @@ def save_guess(session: Session, game: Game, guess_number: int, word: str, statu
     except IntegrityError as error:
         session.rollback()
         raise GuessCollisionError from error
+
+
+def delete_game(session: Session, game_id: str) -> None:
+    """Delete a game and its guesses together, or neither."""
+    session.exec(delete(Guess).where(col(Guess.game_id) == game_id))
+    session.exec(delete(Game).where(col(Game.id) == game_id))
+    session.commit()

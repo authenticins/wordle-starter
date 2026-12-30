@@ -6,7 +6,7 @@ from sqlmodel import Session, select
 
 import database
 import game_words
-from database import Game, GuessCollisionError, get_session, make_engine
+from database import Game, Guess, GuessCollisionError, get_session, make_engine
 from main import app
 
 WRONG_GUESSES = ["slate", "moist", "pound", "light", "brick", "jumpy"]
@@ -166,7 +166,12 @@ def test_answer_is_shown_after_a_win_or_a_loss(client, make_game, last_guess):
 
 @pytest.mark.parametrize("game_id", ["00000000-0000-4000-8000-000000000000", "abc"])
 def test_unknown_or_malformed_id_returns_404(client, game_id):
-    for response in (client.get(f"/games/{game_id}"), guess(client, game_id, "slate")):
+    responses = [
+        client.get(f"/games/{game_id}"),
+        guess(client, game_id, "slate"),
+        client.delete(f"/games/{game_id}"),
+    ]
+    for response in responses:
         assert response.status_code == 404
         assert response.json()["detail"] == "Game not found"
 
@@ -206,3 +211,30 @@ def test_saved_game_loads_through_a_new_connection(client, make_game, tmp_path):
     new_engine.dispose()
 
     assert [g["word"] for g in game["guesses"]] == ["slate"]
+
+
+# Deleting
+
+
+@pytest.mark.parametrize("status", ["in_progress", "won", "lost"])
+def test_delete_removes_only_that_game_and_its_guesses(client, session, make_game, status):
+    deleted = make_game("crane")
+    kept = make_game("glass")
+    guess(client, deleted, "slate")
+    guess(client, kept, "moist")
+    session.get(Game, deleted).status = status
+    session.commit()
+
+    response = client.delete(f"/games/{deleted}")
+
+    assert response.status_code == 204
+    assert response.content == b""
+    assert client.get(f"/games/{deleted}").status_code == 404
+    assert [game["id"] for game in client.get("/games").json()] == [kept]
+    assert session.exec(select(Guess.game_id)).all() == [kept]
+
+
+def test_deleting_twice_returns_404(client, make_game):
+    game_id = make_game("crane")
+    client.delete(f"/games/{game_id}")
+    assert client.delete(f"/games/{game_id}").status_code == 404
