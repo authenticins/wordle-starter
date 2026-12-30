@@ -112,6 +112,7 @@ docker compose down
 ```
 
 API documentation is automatically available at `http://localhost:8000/docs`.
+To build the frontend against it, see the [frontend handoff](docs/frontend-handoff.md).
 
 | Endpoint | What it does |
 |---|---|
