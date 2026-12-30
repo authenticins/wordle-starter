@@ -1,6 +1,6 @@
 # Wordle Backend Design
 
-**Status:** Reviewed and approved. No backend game code exists yet.
+**Status:** Reviewed, approved and built. Sections 1.1 and 2.1 describe the code before the build.
 
 **Scope:** The backend and its database. The frontend is a separate, later design.
 
