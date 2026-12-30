@@ -237,18 +237,16 @@ avoid confusion with the `words/` folder.
 
 ## 2.2 Phase 1: Restore Allowed Words
 
-Add these 122 words to `guesses.txt`, keeping it in alphabetical order. Do not add them to
+Add 122 words to `guesses.txt`, keeping it in alphabetical order. Do not add them to
 `answers.txt`: they can be guessed, but are never the secret word. Slurs,
 swear words, insults, and words for sexual acts or sexual violence stay blocked.
 
-- **Violence and history (65):** abort, aborted, aborter, aborters, aborting, abortion, aborts, behead, beheaded, beheads, castrate, castrati, castrato, enslave, enslaved, enslaver, enslaves, genocide, gestapo, gestapos, homicide, lynch, lynched, lyncher, lynchers, lynches, lynching, massacre, murder, murdered, murderee, murderer, murders, mutilate, nazified, nazifies, nazify, nazis, pogrom, pogromed, pogroms, racism, racisms, racist, racists, sadism, sadisms, sadist, sadistic, sadists, slave, slaved, slaver, slavers, slavery, slaves, slaving, suicidal, suicide, suicided, suicides, torture, tortured, torturer, tortures
-- **Anatomy and medicine (57):** clitoral, clitoric, clitoris, condom, condoms, enema, enemas, enemata, fecal, feces, foreskin, genital, genitals, herpes, labia, nipple, nippled, nipples, penes, penile, penis, penises, phalli, phallic, phallus, pubes, pubic, pubis, recta, rectal, rectally, rectum, rectums, scrota, scrotal, scrotum, scrotums, semen, semens, sperm, sperms, syphilis, testes, testicle, testis, urinate, urinated, urinates, vagina, vaginae, vaginal, vaginas, vulva, vulvae, vulval, vulvar, vulvas
+- **Violence and history:** 65 words
+- **Anatomy and medicine:** 57 words
 
 **Done when:** `guesses.txt` has 75,101 unique words, `answers.txt` still has 12,387, and
 every answer is in `guesses.txt`. Check the counts, order and duplicates with a one-off script,
 which is not committed.
-
-In the phase 1 commit, replace the word list above with its two group names and counts.
 
 ## 2.3 Phase 2: Word Loading
 
