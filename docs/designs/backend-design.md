@@ -6,8 +6,8 @@
 
 **How to read this document:** Part 1 is the feature specification. Part 2 is the
 implementation plan. Each decision is marked **Approved** (the owner agreed to it) or
-**Proposed** (drafted here, not yet confirmed). Section 1.10 lists what still needs an
-answer from the owner.
+**Proposed** (drafted here, not yet confirmed). Section 1.10 records the owner's answers to
+the questions raised while drafting.
 
 # Part 1: Feature Specification
 
@@ -126,7 +126,7 @@ No table of used answers is needed, because `games` already records them.
 
 ## 1.7 API
 
-The four actions are Approved. Paths, status codes and message text are Proposed.
+The four actions are Approved, along with their paths, status codes and message text.
 
 | Action | Request | Success |
 |---|---|---|
@@ -149,7 +149,7 @@ The four actions are Approved. Paths, status codes and message text are Proposed
 
 **List order.** In-progress games come first (Approved), and each group is sorted newest
 first by `created_at` (Approved). The list returns every game. Showing 12 completed games
-with a "Show more" button is left to the frontend (Proposed).
+with a "Show more" button is left to the frontend (Approved).
 
 **The word "Completed".** The planned home screen labels won and lost games "Completed".
 The API still returns `won` or `lost`, because the README requires the player to see which
@@ -194,7 +194,7 @@ response.
 | **The answer leaks through a response.** | One shared conversion step, and tests that check every endpoint during a game. |
 | **Repeated letters are scored wrongly.** | Fixed test cases for repeated letters (section 2.4). |
 | **Two submissions arrive together.** | Database uniqueness rules, and one transaction per guess. |
-| **Other devices on the network can reach the API.** The current compose file publishes port 8000 on all network interfaces, and there is no sign-in. | Proposed: publish it on `127.0.0.1` only. |
+| **Other devices on the network can reach the API.** The current compose file publishes port 8000 on all network interfaces, and there is no sign-in. | Approved: publish it on `127.0.0.1` only. |
 | **The word lists contain an unsuitable or missing word.** They were cleaned with tags, pattern searches and samples, not read in full. | Edit the text files and restart the server. |
 | **The table structure changes later.** There is no migration tool. | Accepted for a local project. Delete `wordle.db`, which erases saved games. |
 
@@ -205,23 +205,19 @@ response.
 - A player can read the current answer by opening `wordle.db` on their own computer.
 - The game list grows without limit. This is acceptable for one player.
 
-## 1.10 Open Questions for the Owner
+## 1.10 Resolved Questions
 
-1. **Database library:** SQLModel, as drafted, or Python's built-in `sqlite3`? SQLModel adds
-   a dependency and describes tables as Python classes. `sqlite3` adds none, but the SQL is
-   written by hand.
-2. **API details:** Are the paths, status codes and messages in section 1.7 acceptable?
-3. **Long lists:** Should the API return every game and let the frontend show 12 at a time,
-   as drafted, or return them in pages?
-4. **Network access:** Should port 8000 be limited to this computer, as drafted?
-5. **Restored words:** Is the list in section 2.2 right? It allows violent, historical,
-   anatomical and medical words. Slurs, swear words, insults, and words for sexual acts or
-   sexual violence stay blocked.
+| Question | Owner's decision | Alternative not chosen |
+|---|---|---|
+| Database library | SQLModel, which describes tables as Python classes | Python's built-in `sqlite3`, which adds no dependency but needs hand-written SQL |
+| API details | The paths, status codes and messages in section 1.7 | None raised |
+| Long lists | The API returns every game | Returning games in pages |
+| Network access | Port 8000 is reachable from this computer only | Leaving it open to the local network |
+| Restored words | The list in section 2.2. Slurs, swear words, insults, and words for sexual acts or sexual violence stay blocked. | Blocking all distressing words |
 
 # Part 2: Implementation Plan
 
-This plan follows the drafted answers to section 1.10. If the owner answers differently,
-update it before work starts.
+This plan follows the decisions in Part 1.
 
 ## 2.1 Files
 
