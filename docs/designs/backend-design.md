@@ -139,7 +139,11 @@ The four actions are Approved, along with their paths, status codes and message 
 | Load a game | `GET /games/{id}` | 200, the game |
 | Submit a guess | `POST /games/{id}/guesses` with `word` | 200, the updated game |
 
-**The game object.** All four actions use the same shape:
+**Added after approval:** `DELETE /games/{id}` deletes a game and its guesses in one
+transaction and returns 204 with no body, or 404 for an unknown ID. A deleted game no longer
+counts as an earlier game, so its answer can be picked again.
+
+**The game object.** These four actions use the same shape:
 
 | Field | Content |
 |---|---|

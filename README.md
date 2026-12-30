@@ -120,6 +120,7 @@ To build the frontend against it, see the [frontend handoff](docs/frontend-hando
 | `GET /games` | List all games, in-progress games first |
 | `GET /games/{id}` | Load a game |
 | `POST /games/{id}/guesses` | Submit a guess, sent as `word` |
+| `DELETE /games/{id}` | Delete a game and its guesses |
 
 Games are saved in `backend/wordle.db`. The answer is only returned once a game is over.
 
